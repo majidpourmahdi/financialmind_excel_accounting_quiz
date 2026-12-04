@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071629">
+<title>آزمون اکسل حسابداری و کارت نتیجه | FinancialMind_ir</title>
+<style>
+:root{--navy:#071629;--navy2:#102844;--gold:#f4bd28;--gold2:#ffe08a;--ink:#f7f8fb;--muted:#aab7c8;--line:#29415c;--green:#32c48d;--red:#ff6b70}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 5%,#1d3d5a 0,transparent 30%),linear-gradient(145deg,#050d19,#0b2037 65%,#071629);color:var(--ink);font-family:Tahoma,Arial,sans-serif;padding:22px}
+.wrap{max-width:780px;margin:0 auto}
+header{text-align:center;padding:18px 10px 24px}
+.logo{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-weight:900;letter-spacing:.5px;font-size:15px}
+.logo-mark{width:38px;height:38px;border:2px solid var(--gold);border-radius:11px;display:grid;place-items:center;font-size:19px}
+h1{font-size:clamp(25px,5vw,39px);margin:17px 0 8px;line-height:1.5}
+h1 span{color:var(--gold)}
+.sub{color:var(--muted);line-height:1.9;margin:0}
+.panel{background:linear-gradient(155deg,rgba(20,43,68,.97),rgba(8,24,42,.98));border:1px solid var(--line);border-radius:23px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #0006}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-bottom:15px}
+.pill{border:1px solid #38516d;border-radius:30px;padding:8px 12px}
+.progress{height:8px;background:#243a52;border-radius:10px;overflow:hidden;margin:12px 0 25px}
+.progress>div{height:100%;width:0;background:linear-gradient(90deg,#d99b09,var(--gold2));transition:width .25s}
+.question{font-size:clamp(18px,3.8vw,23px);line-height:1.9;margin:0 0 20px;font-weight:800}
+.options{display:grid;gap:11px}
+.option{width:100%;border:1px solid #38516d;background:#102943;color:var(--ink);padding:15px 16px;border-radius:14px;text-align:right;font:inherit;line-height:1.7;cursor:pointer;transition:.18s}
+.option:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px);background:#173653}
+.option .letter{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;background:#203d59;color:var(--gold);font-weight:900;margin-left:10px}
+.option.correct{border-color:var(--green);background:#123d38}
+.option.wrong{border-color:var(--red);background:#482a35}
+.option:disabled{cursor:default}
+.feedback{display:none;margin-top:17px;padding:15px;border-radius:13px;line-height:1.9;background:#0a1a2c;border:1px solid var(--line)}
+.feedback.show{display:block}
+.feedback.good{border-color:#238d6b}.feedback.bad{border-color:#b84b56}
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border:0;border-radius:13px;padding:13px 20px;font:inherit;font-weight:800;cursor:pointer}
+.primary{background:var(--gold);color:#172235;flex:1}
+.secondary{background:#203a55;color:var(--ink);border:1px solid #45617c}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.start{text-align:center;padding:15px 5px}
+.start-icon{font-size:46px;margin:5px}
+.start h2{font-size:25px;margin:8px 0}
+.start p{color:var(--muted);line-height:2;max-width:570px;margin:10px auto 22px}
+.rules{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:15px 0 24px}
+.rules span{background:#0b1c30;border:1px solid var(--line);padding:9px 12px;border-radius:30px;font-size:13px;color:#d4deea}
+.result{text-align:center}
+.score{width:142px;height:142px;border-radius:50%;border:7px solid var(--gold);display:grid;place-items:center;margin:15px auto 20px;font-size:35px;font-weight:900;color:var(--gold)}
+.result h2{font-size:26px;margin:8px}
+.result p{color:var(--muted);line-height:2}
+.review{margin-top:22px;text-align:right}
+.review-item{border-top:1px solid var(--line);padding:13px 0;line-height:1.9}
+.review-item b{color:var(--gold)}
+footer{text-align:center;color:#8394a8;font-size:12px;line-height:2;padding:22px 8px}
+footer strong{color:var(--gold)}
+.share-card-tools{margin:24px 0 8px;padding:18px;border:1px solid #38516d;border-radius:17px;background:#0a1a2c;text-align:right}
+.share-card-tools label{display:block;color:var(--gold2);font-weight:800;margin-bottom:9px}
+.share-card-tools input{width:100%;border:1px solid #45617c;background:#102943;color:#fff;border-radius:12px;padding:13px;font:inherit;outline:none}
+.share-card-tools input:focus{border-color:var(--gold)}
+.card-preview{margin-top:16px}
+.card-preview canvas{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #45617c;background:#071629}
+.card-hint{font-size:12px;color:var(--muted);line-height:1.9}
+
+.hidden{display:none!important}
+@media(max-width:520px){body{padding:12px}.panel{border-radius:18px}.meta{font-size:12px}.btn{width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><span class="logo-mark">Σ</span> FINANCIALMIND_IR</div>
+  <h1>آزمون <span>اکسل در حسابداری</span></h1>
+  <p class="sub">دانشت رو به چالش بکش؛ ببین چقدر با اکسل حسابداری آشنایی داری!</p>
+</header>
+
+<main class="panel">
+  <section id="intro" class="start">
+    <div class="start-icon">📊</div>
+    <h2>آماده‌ای شروع کنیم؟</h2>
+    <p>در این آزمون ۱۰ سؤال چهارگزینه‌ای از توابع و ابزارهای کاربردی اکسل در حسابداری پرسیده می‌شود. در پایان، امتیازت و پاسخ تشریحی هر سؤال را می‌بینی.</p>
+    <div class="rules">
+      <span>📝 ۱۰ سؤال</span><span>⏱ بدون محدودیت زمانی</span><span>🏆 نتیجه و پاسخ تشریحی</span>
+    </div>
+    <button class="btn primary" id="startBtn">شروع آزمون</button>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="meta"><span class="pill" id="counter">سؤال ۱ از ۱۰</span><span class="pill" id="scoreNow">امتیاز: ۰</span></div>
+    <div class="progress"><div id="progressBar"></div></div>
+    <h2 class="question" id="questionText"></h2>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="actions">
+      <button class="btn primary" id="nextBtn" disabled>سؤال بعدی</button>
+    </div>
+  </section>
+
+  <section id="result" class="result hidden">
+    <div class="start-icon">🏆</div>
+    <h2>نتیجه آزمون تو</h2>
+    <div class="score" id="scoreCircle">۰/۱۰</div>
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+    <div class="share-card-tools">
+      <label for="participantName">نام شما برای کارت نتیجه</label>
+      <input id="participantName" maxlength="24" placeholder="مثلاً: علی رضایی" autocomplete="name">
+      <div class="actions">
+        <button class="btn primary" id="makeCardBtn">ساخت کارت نتیجه استوری</button>
+        <button class="btn secondary" id="shareBtn">کپی متن نتیجه</button>
+      </div>
+      <div id="cardPreview" class="card-preview hidden">
+        <canvas id="resultCanvas" width="1080" height="1350" aria-label="کارت نتیجه آزمون"></canvas>
+        <div class="actions">
+          <button class="btn primary" id="downloadCardBtn">دانلود تصویر کارت</button>
+          <button class="btn secondary" id="nativeShareBtn">اشتراک‌گذاری تصویر</button>
+        </div>
+        <p class="card-hint">تصویر آماده استوری اینستاگرام با ابعاد ۱۰۸۰ در ۱۳۵۰ پیکسل ساخته می‌شود.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="retryBtn">شرکت دوباره در آزمون</button>
+    </div>
+    <div class="review" id="review"></div>
+  </section>
+</main>
+<footer>
+  آموزش مفاهیم مالی و حسابداری از نگاه پژوهشی<br>
+  <strong>FinancialMind_ir</strong> · دانش بیشتر، تصمیم بهتر
+</footer>
+</div>
+
+<script>
+const questions = [
+ {q:"برای محاسبه جمع مبلغ فاکتورها در سلول‌های B2 تا B11 از کدام فرمول استفاده می‌کنی؟",a:["=ADD(B2:B11)","=SUM(B2:B11)","=TOTAL(B2:B11)","=COUNT(B2:B11)"],c:1,e:"تابع SUM مجموع اعداد یک محدوده را محاسبه می‌کند. COUNT فقط تعداد سلول‌های عددی را می‌شمارد."},
+ {q:"اگر بخواهی میانگین هزینه‌های ثبت‌شده در سلول‌های C2 تا C8 را به دست بیاوری، کدام تابع مناسب است؟",a:["=AVERAGE(C2:C8)","=SUM(C2:C8)","=MAX(C2:C8)","=COUNT(C2:C8)"],c:0,e:"تابع AVERAGE میانگین حسابی اعداد محدوده را محاسبه می‌کند."},
+ {q:"در ستون A نام حساب‌ها و در ستون B مانده آن‌هاست. برای جمع مانده‌های حساب «فروش» از SUMIF استفاده می‌کنی. کدام فرمول درست است؟",a:["=SUMIF(A2:A20,\"فروش\",B2:B20)","=SUM(B2:B20,\"فروش\")","=COUNTIF(A2:A20,\"فروش\",B2:B20)","=AVERAGEIF(B2:B20,\"فروش\")"],c:0,e:"ساختار SUMIF به شکل SUMIF(محدوده شرط، شرط، محدوده جمع) است."},
+ {q:"در فرمول =$B$2*C5 علامت $ در آدرس B2 چه کاربردی دارد؟",a:["سلول را حذف می‌کند","آدرس B2 را مطلق می‌کند تا هنگام کپی تغییر نکند","عدد سلول را گرد می‌کند","فرمول را به متن تبدیل می‌کند"],c:1,e:"علامت $ ستون و ردیف را ثابت می‌کند؛ بنابراین با کپی فرمول، مرجع B2 تغییر نمی‌کند."},
+ {q:"برای نمایش عبارت «قبول» وقتی نمره در سلول D2 حداقل ۱۰ است و در غیر این صورت «مردود»، کدام فرمول درست است؟",a:["=IF(D2>=10,\"قبول\",\"مردود\")","=SUM(D2>=10,\"قبول\")","=COUNT(D2,\"قبول\",\"مردود\")","=IF(D2<10,\"قبول\",\"مردود\")"],c:0,e:"تابع IF یک شرط را بررسی می‌کند و بر اساس درست یا نادرست بودن آن، یکی از دو نتیجه را برمی‌گرداند."},
+ {q:"برای شمارش تعداد فاکتورهایی که مبلغشان در محدوده E2:E30 بیشتر از ۵۰۰۰۰۰ است، کدام تابع مناسب‌تر است؟",a:["SUMIF","COUNTIF","AVERAGE","MAX"],c:1,e:"COUNTIF تعداد سلول‌هایی را می‌شمارد که یک شرط مشخص را داشته باشند."},
+ {q:"اگر بخواهی مبلغ ۱۲۳۴۵۶۷ ریال را بدون تغییر مقدار واقعی، به شکل جداکننده هزارگان نمایش دهی، چه کاری انجام می‌دهی؟",a:["مقدار را با دست تغییر می‌دهی","قالب عددی دارای جداکننده هزارگان را انتخاب می‌کنی","از تابع COUNT استفاده می‌کنی","سلول را پاک می‌کنی"],c:1,e:"قالب‌بندی عددی فقط ظاهر نمایش را تغییر می‌دهد و مقدار واقعی سلول را عوض نمی‌کند."},
+ {q:"کدام علامت باید در ابتدای یک فرمول معمولی اکسل قرار بگیرد؟",a:["#","@","=","%"],c:2,e:"فرمول‌های اکسل معمولاً با علامت مساوی (=) شروع می‌شوند."},
+ {q:"برای گرد کردن عدد سلول F2 به دو رقم اعشار، کدام فرمول درست است؟",a:["=ROUND(F2,2)","=ROUNDUP(F2)","=FIX(F2,2)","=DECIMAL(F2)"],c:0,e:"تابع ROUND(number, num_digits) عدد را به تعداد رقم اعشار تعیین‌شده گرد می‌کند."},
+ {q:"در یک فهرست طولانی از اسناد حسابداری، برای نمایش سریع ردیف‌هایی که فقط مربوط به یک تاریخ یا یک حساب مشخص‌اند، کدام ابزار کاربردی است؟",a:["Filter (فیلتر)","Merge (ادغام سلول‌ها)","Wrap Text","Page Layout"],c:0,e:"ابزار Filter ردیف‌ها را بر اساس شرط انتخابی نمایش می‌دهد و برای بررسی فهرست اسناد بسیار کاربردی است."}
+];
+const fa = n => String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+let index=0, score=0, chosen=[], locked=false;
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function start(){index=0;score=0;chosen=[];show("quiz");render();}
+function render(){
+ locked=false;
+ $("counter").textContent=`سؤال ${fa(index+1)} از ${fa(questions.length)}`;
+ $("scoreNow").textContent=`امتیاز: ${fa(score)}`;
+ $("progressBar").style.width=`${index/questions.length*100}%`;
+ $("questionText").textContent=questions[index].q;
+ $("options").innerHTML="";
+ $("feedback").className="feedback";
+ $("feedback").textContent="";
+ $("nextBtn").disabled=true;
+ $("nextBtn").textContent=index===questions.length-1?"مشاهده نتیجه":"سؤال بعدی";
+ questions[index].a.forEach((answer,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  b.innerHTML=`<span class="letter">${"ABCD"[i]}</span>${answer}`;
+  b.addEventListener("click",()=>select(i));
+  $("options").appendChild(b);
+ });
+}
+function select(i){
+ if(locked)return;locked=true;
+ const q=questions[index], buttons=[...$("options").children], correct=i===q.c;
+ chosen[index]=i;if(correct)score++;
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add("correct");else if(j===i)b.classList.add("wrong");});
+ $("feedback").className=`feedback show ${correct?"good":"bad"}`;
+ $("feedback").innerHTML=`<strong>${correct?"آفرین! پاسخ درست است.":"این بار درست نبود؛ اشکالی ندارد!"}</strong><br>${q.e}`;
+ $("scoreNow").textContent=`امتیاز: ${fa(score)}`;
+ $("nextBtn").disabled=false;
+}
+function finish(){
+ show("result");$("progressBar").style.width="100%";
+ $("scoreCircle").textContent=`${fa(score)}/${fa(questions.length)}`;
+ const pct=score/questions.length;
+ $("resultTitle").textContent=pct===1?"فوق‌العاده‌ای! 🌟":pct>=.7?"آفرین، عملکردت عالی بود! 👏":pct>=.4?"خوب پیش رفتی؛ کمی تمرین بیشتر! 💪":"شروع خوبی برای یادگیریه! 📚";
+ $("resultText").textContent=`از ${fa(questions.length)} سؤال، به ${fa(score)} سؤال پاسخ درست دادی. پاسخ‌های تشریحی را مرور کن و دانشت را قوی‌تر کن.`;
+ $("review").innerHTML="<h3>مرور پاسخ‌ها</h3>"+questions.map((q,i)=>`<div class="review-item"><b>سؤال ${fa(i+1)}:</b> ${q.q}<br><span style="color:${chosen[i]===q.c?'#32c48d':'#ff9b9f'}">پاسخ تو: ${q.a[chosen[i]]}</span><br><span style="color:#ffe08a">پاسخ صحیح: ${q.a[q.c]}</span><br><span style="color:#aab7c8">${q.e}</span></div>`).join("");
+ $("cardPreview").classList.add("hidden");
+}
+$("startBtn").addEventListener("click",start);
+$("nextBtn").addEventListener("click",()=>{if(index<questions.length-1){index++;render();}else finish();});
+$("retryBtn").addEventListener("click",start);
+function drawResultCard(){
+ const canvas=$("resultCanvas"),ctx=canvas.getContext("2d");
+ const name=($("participantName").value.trim()||"شرکت‌کننده عزیز").slice(0,24);
+ const pct=score/questions.length;
+ const headline=pct===1?"بی‌نقص بودی!":pct>=.7?"عملکرد عالی!":pct>=.4?"رو به پیشرفت!":"شروع یادگیری!";
+ const gradient=ctx.createLinearGradient(0,0,1080,1350);
+ gradient.addColorStop(0,"#071629");gradient.addColorStop(.55,"#102d49");gradient.addColorStop(1,"#06111f");
+ ctx.fillStyle=gradient;ctx.fillRect(0,0,1080,1350);
+ // Decorative gold rings and glow
+ ctx.strokeStyle="rgba(244,189,40,.22)";ctx.lineWidth=3;
+ [120,175,235].forEach((r)=>{ctx.beginPath();ctx.arc(930,180,r,0,Math.PI*2);ctx.stroke();});
+ ctx.fillStyle="#f4bd28";ctx.fillRect(70,80,940,5);
+ ctx.textAlign="center";ctx.direction="rtl";
+ ctx.fillStyle="#f4bd28";ctx.font="bold 38px Tahoma, Arial";
+ ctx.fillText("FINANCIALMIND_IR",540,165);
+ ctx.fillStyle="#ffffff";ctx.font="bold 62px Tahoma, Arial";
+ ctx.fillText("آزمون اکسل در حسابداری",540,285);
+ ctx.fillStyle="#c6d3e2";ctx.font="32px Tahoma, Arial";
+ ctx.fillText("کارت نتیجه اختصاصی شما",540,350);
+ // Score medallion
+ ctx.beginPath();ctx.arc(540,635,190,0,Math.PI*2);ctx.fillStyle="#0a1b2e";ctx.fill();
+ ctx.lineWidth=15;ctx.strokeStyle="#f4bd28";ctx.stroke();
+ ctx.fillStyle="#f4bd28";ctx.font="bold 110px Tahoma, Arial";
+ ctx.fillText(`${fa(score)} از ${fa(questions.length)}`,540,650);
+ ctx.fillStyle="#ffffff";ctx.font="bold 42px Tahoma, Arial";
+ ctx.fillText(headline,540,910);
+ ctx.fillStyle="#f4bd28";ctx.font="bold 40px Tahoma, Arial";
+ ctx.fillText(name,540,1000);
+ ctx.fillStyle="#d6e0ec";ctx.font="30px Tahoma, Arial";
+ ctx.fillText("۱۰ سؤال کاربردی اکسل حسابداری",540,1080);
+ ctx.fillStyle="#aab7c8";ctx.font="25px Tahoma, Arial";
+ ctx.fillText("دانش بیشتر، تصمیم بهتر",540,1190);
+ ctx.fillStyle="#f4bd28";ctx.fillRect(70,1240,940,5);
+ ctx.fillStyle="#ffffff";ctx.font="26px Tahoma, Arial";
+ ctx.fillText("این آزمون را انجام بده و امتیازت را به اشتراک بگذار!",540,1300);
+}
+$("makeCardBtn").addEventListener("click",()=>{
+ drawResultCard();
+ $("cardPreview").classList.remove("hidden");
+ $("cardPreview").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("downloadCardBtn").addEventListener("click",()=>{
+ drawResultCard();
+ const a=document.createElement("a");
+ a.download="FinancialMind_ir-Excel-Quiz-Result.png";
+ a.href=$("resultCanvas").toDataURL("image/png");
+ a.click();
+});
+$("nativeShareBtn").addEventListener("click",async()=>{
+ drawResultCard();
+ const canvas=$("resultCanvas");
+ canvas.toBlob(async blob=>{
+  if(!blob)return;
+  const file=new File([blob],"FinancialMind_ir-Result.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"نتیجه آزمون اکسل حسابداری",text:"آزمون اکسل حسابداری | FinancialMind_ir"});}
+   catch(e){}
+  }else{
+   $("nativeShareBtn").textContent="از گزینه دانلود تصویر استفاده کن";
+  }
+ },"image/png");
+});
+$("shareBtn").addEventListener("click",async()=>{
+ const txt=`در آزمون اکسل در حسابداری پیج FinancialMind_ir شرکت کردم و ${score} از ۱۰ گرفتم! 📊 تو چند می‌گیری؟`;
+ try{await navigator.clipboard.writeText(txt);$("shareBtn").textContent="متن نتیجه کپی شد ✓";}
+ catch(e){$("shareBtn").textContent=txt;}
+});
+</script>
+</body>
+</html>
